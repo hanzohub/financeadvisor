@@ -6,7 +6,7 @@ import { useAuth } from "./auth-provider"
 import Link from "next/link"
 
 export function DashboardHeader() {
-  const { user, logout } = useAuth()
+  const { profile, logout } = useAuth()
 
   return (
     <header className="border-b bg-card sticky top-0 z-40">
@@ -17,7 +17,7 @@ export function DashboardHeader() {
           </div>
           <div>
             <h1 className="font-bold text-lg">FinanceTracker</h1>
-            <p className="text-xs text-muted-foreground capitalize">{user?.plan} Plan</p>
+            <p className="text-xs text-muted-foreground capitalize">{profile?.plan || "basic"} Plan</p>
           </div>
         </div>
         <div className="flex items-center gap-2">

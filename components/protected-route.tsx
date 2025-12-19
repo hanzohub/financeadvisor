@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "./auth-provider"
@@ -11,7 +10,10 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const router = useRouter()
 
   useEffect(() => {
+    console.log("[v0] ProtectedRoute - loading:", loading, "user:", user?.email)
+
     if (!loading && !user) {
+      console.log("[v0] No user found, redirecting to login")
       router.push("/auth/login")
     }
   }, [user, loading, router])
